@@ -24,7 +24,7 @@ button{background:linear-gradient(#e0182d,#a50e1f);color:#fff;border:0;font-weig
 <p class='sub'>🇩🇴 ¡Llegó diciembre, familia! 🇺🇸</p>
 <div class='c'><p>💵 Regalo de máximo <b>$50</b><br>📅 Intercambio: <b>24 de diciembre (Nochebuena)</b></p>
 <select id='n'><option value=''>👇 Escoge tu nombre</option></select>
-<input id='p' type='tel' inputmode='numeric' maxlength='4' placeholder='Últimos 4 dígitos de tu teléfono'>
+<input id='p' type='tel' inputmode='numeric' maxlength='20' placeholder='Tu teléfono o últimos 4 dígitos'>
 <button id='b'>🎁 ¡Descubre tu Angelito!</button>
 <div id='res'></div></div>
 <p class='pie'>🤫 ¡Shhh! Que nadie se entere de quién te tocó.<br>
@@ -50,8 +50,9 @@ async function descifrar(i,pin){
 const sel=document.getElementById('n');
 D.forEach((d,i)=>{const o=document.createElement('option');o.value=i;o.textContent=d.n;sel.appendChild(o);});
 document.getElementById('b').onclick=async()=>{
-  const res=document.getElementById('res');const i=sel.value;const pin=document.getElementById('p').value.trim();
-  if(i===''||!/^\d{4}$/.test(pin)){res.className='err';res.textContent='Escoge tu nombre y pon 4 dígitos.';return;}
+  const res=document.getElementById('res');const i=sel.value;const dig=document.getElementById('p').value.replace(/\D/g,'');
+  if(i===''||dig.length<4){res.className='err';res.textContent='Escoge tu nombre y pon tu teléfono (o los últimos 4 dígitos).';return;}
+  const pin=dig.slice(-4);
   const r=await descifrar(Number(i),pin);
   if(r){
     const lin=r.split('\n');res.className='';res.textContent='';
